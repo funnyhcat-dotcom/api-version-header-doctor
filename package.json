@@ -1,0 +1,16 @@
+{
+  "name": "api-version-header-doctor",
+  "version": "0.1.0",
+  "description": "Audit API docs and code for version negotiation headers, default versions, Sunset/Deprecation headers, compatibility policy, and migration guidance.",
+  "type": "module",
+  "bin": { "api-version-header-doctor": "./bin/api-version-header-doctor.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/api-version-header-doctor.js examples/good --profile strict --fail-on-warning && sh -c 'node bin/api-version-header-doctor.js examples/bad --fail-on-error >/tmp/api-version-header-bad.txt; test $? -eq 1'"
+  },
+  "keywords": ["api", "versioning", "headers", "sunset", "deprecation", "compatibility", "cli"],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "examples", "docs", "README.md", "LICENSE"]
+}
